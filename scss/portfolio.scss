@@ -31,6 +31,7 @@ $card-border-radius: 1rem;
   --violet: #6330a6;
   --lavender: #f1eafe;
   --tint: #f8fafc;
+  --hover-color: #f5eeff;
 }
 
 html {
@@ -85,6 +86,7 @@ h4 {
 .site-header {
   background: #ffffff;
   border-bottom: 1px solid #e2e5ed;
+  box-shadow: 0 3px 12px rgba(23, 35, 74, 0.05);
 }
 
 .navbar {
@@ -94,6 +96,10 @@ h4 {
 .navbar-brand {
   color: var(--ink);
   font-size: 1.2rem;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .brand-mark {
@@ -103,12 +109,18 @@ h4 {
 }
 
 .nav-link {
+  display: inline-block;
   white-space: nowrap;
   color: #384259;
   font-weight: 500;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.navbar-brand:hover {
   color: var(--violet);
 }
 
@@ -194,6 +206,12 @@ h4 {
 
   color: #ffffff;
   font-size: 0.85rem;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .hero-meta {
@@ -202,7 +220,18 @@ h4 {
 }
 
 
-// BUTTONS
+// ==========================================
+// 5. BUTTONS
+// ==========================================
+
+.btn {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
 
 .hero-section .btn-primary,
 .contact-section .btn-primary {
@@ -216,22 +245,41 @@ h4 {
   border-color: #6330a6;
 }
 
+.hero-section .btn-outline-light:hover,
+.contact-section .btn-outline-light:hover {
+  background-color: #d8c4ff;
+  border-color: #d8c4ff;
+  color: #17234a;
+}
+
+.btn-outline-primary:hover {
+  background-color: #6330a6;
+  border-color: #6330a6;
+  color: #ffffff;
+}
+
 
 // ==========================================
-// 5. PROFILE PICTURE
+// 6. PROFILE PICTURE
 // ==========================================
 
 .portrait-frame {
-  width: min(100%, 340px);
+  width: 220px;
+  max-width: 100%;
 
   aspect-ratio: 1;
 
-  padding: 12px;
+  padding: 8px;
 
-  border: 1px solid #bca3df;
+  border: 2px solid #bca3df;
   border-radius: 50%;
 
-  background: #ffffff14;
+  background: rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
 }
 
 .profile-photo {
@@ -241,6 +289,7 @@ h4 {
   height: 100%;
 
   object-fit: cover;
+
   border-radius: 50%;
 
   background: #f1eafe;
@@ -248,7 +297,7 @@ h4 {
 
 
 // ==========================================
-// 6. KEY FACTS
+// 7. KEY FACTS
 // ==========================================
 
 .facts-section {
@@ -258,6 +307,9 @@ h4 {
 
 .fact {
   padding: 1.35rem 0.65rem;
+
+  transition:
+    background-color 0.3s ease;
 }
 
 .fact strong {
@@ -267,6 +319,10 @@ h4 {
 
   font-size: clamp(1.55rem, 3vw, 2.3rem);
   line-height: 1.2;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
 .fact span {
@@ -280,16 +336,34 @@ h4 {
 
 
 // ==========================================
-// 7. ABOUT ME
+// 8. GENERAL CARDS
 // ==========================================
 
 .card {
-  box-shadow: 0 5px 16px #17234a08;
+  background-color: #ffffff;
+
+  box-shadow: 0 5px 16px rgba(23, 35, 74, 0.04);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card h3,
+.card h4 {
+  transition: color 0.3s ease;
 }
 
 .info-card {
   border-top: 4px solid var(--violet);
 }
+
+
+// ==========================================
+// 9. ABOUT ME
+// ==========================================
 
 .profile-details dt {
   font-size: 0.8rem;
@@ -308,7 +382,7 @@ h4 {
 
 
 // ==========================================
-// 8. TECHNICAL SKILLS
+// 10. TECHNICAL SKILLS
 // ==========================================
 
 .section-icon {
@@ -324,6 +398,11 @@ h4 {
   color: var(--violet);
 
   font-size: 1.4rem;
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .skill-list {
@@ -334,19 +413,17 @@ h4 {
   color: var(--violet);
 }
 
-.skill-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.skill-list li {
+  transition: color 0.3s ease;
 }
 
 
 // ==========================================
-// 9. PROJECTS
+// 11. PROJECTS
 // ==========================================
 
 .project-card {
   overflow: hidden;
-
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .project-cover {
@@ -365,10 +442,14 @@ h4 {
   );
 
   color: #ffffff;
+
+  transition: box-shadow 0.3s ease;
 }
 
 .project-cover i {
   font-size: 2.8rem;
+
+  transition: transform 0.3s ease;
 }
 
 .project-cover span {
@@ -396,18 +477,25 @@ h4 {
 }
 
 .project-link {
+  display: inline-block;
+
   font-weight: 650;
   text-decoration: none;
   align-self: flex-start;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .project-link:hover {
   text-decoration: underline;
+  color: #8a4de8;
 }
 
 
 // ==========================================
-// 10. EDUCATION & EXPERIENCE TIMELINE
+// 12. EDUCATION & EXPERIENCE TIMELINE
 // ==========================================
 
 .timeline {
@@ -419,11 +507,21 @@ h4 {
 
 .timeline-item {
   position: relative;
-  padding-bottom: 1.65rem;
+
+  padding: 0.65rem 1rem 1.65rem;
+  margin-bottom: 0.5rem;
+
+  border-radius: 0.7rem;
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .timeline-item:last-child {
-  padding-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0.65rem;
 }
 
 .timeline-item::before {
@@ -439,7 +537,16 @@ h4 {
   background: var(--violet);
 
   left: calc(-1.5rem - 7px);
-  top: 0.45rem;
+  top: 1.1rem;
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.timeline-item h3,
+.timeline-item h4 {
+  transition: color 0.3s ease;
 }
 
 .date-label {
@@ -453,7 +560,7 @@ h4 {
 
 
 // ==========================================
-// 11. CONTACT
+// 13. CONTACT
 // ==========================================
 
 .contact-section {
@@ -471,7 +578,7 @@ h4 {
 
 
 // ==========================================
-// 12. FOOTER
+// 14. FOOTER
 // ==========================================
 
 .site-footer {
@@ -480,9 +587,190 @@ h4 {
   font-size: 0.9rem;
 }
 
+.site-footer a {
+  display: inline-block;
+
+  color: var(--violet);
+  text-decoration: none;
+  font-weight: 600;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.site-footer a:hover {
+  color: #8a4de8;
+  text-decoration: underline;
+}
+
 
 // ==========================================
-// 13. ACCESSIBILITY
+// 15. HOVER EFFECTS & ANIMATIONS
+// ==========================================
+
+@media (hover: hover) {
+
+  // Toutes les cartes
+
+  .card:hover {
+    background-color: var(--hover-color);
+    border-color: #bca3df;
+
+    box-shadow: 0 12px 30px rgba(99, 48, 166, 0.18);
+  }
+
+  .card:hover h3,
+  .card:hover h4 {
+    color: var(--violet);
+  }
+
+
+  // Icônes des compétences
+
+  .card:hover .section-icon {
+    background-color: #6330a6;
+    color: #ffffff;
+  }
+
+
+  // Technologies dans le hero
+
+  .hero-chip:hover {
+    background-color: #d8c4ff;
+    border-color: #d8c4ff;
+    color: #17234a;
+  }
+
+
+  // Chiffres clés
+
+  .fact:hover {
+    background-color: #e5d6fa;
+  }
+
+  .fact:hover strong {
+    color: #492078;
+  }
+
+
+  // Formation et expériences
+
+  .timeline-item:hover {
+    background-color: var(--hover-color);
+
+    box-shadow: 0 5px 15px rgba(99, 48, 166, 0.08);
+  }
+
+  .timeline-item:hover h3,
+  .timeline-item:hover h4 {
+    color: var(--violet);
+  }
+
+  .timeline-item:hover::before {
+    background-color: #a875ef;
+  }
+
+
+  // Couverture des projets
+
+  .project-card:hover .project-cover {
+    box-shadow: inset 0 0 40px rgba(216, 196, 255, 0.16);
+  }
+
+}
+
+
+// ANIMATIONS DE MOUVEMENT
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  // Cartes
+
+  .card:hover {
+    transform: translateY(-7px);
+  }
+
+  .card:hover .section-icon {
+    transform: scale(1.12);
+  }
+
+
+  // Photo
+
+  .portrait-frame:hover {
+    transform: scale(1.04);
+
+    border-color: #d8c4ff;
+
+    box-shadow: 0 0 35px rgba(186, 148, 255, 0.35);
+  }
+
+
+  // Boutons
+
+  .btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 18px rgba(99, 48, 166, 0.25);
+  }
+
+
+  // Navigation
+
+  .navbar-brand:hover {
+    transform: scale(1.03);
+  }
+
+  .nav-link:hover {
+    transform: translateY(-3px);
+  }
+
+
+  // Technologies
+
+  .hero-chip:hover {
+    transform: translateY(-3px);
+  }
+
+
+  // Chiffres clés
+
+  .fact:hover strong {
+    transform: scale(1.08);
+  }
+
+
+  // Projets
+
+  .project-card:hover .project-cover i {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+
+  // Formation et expériences
+
+  .timeline-item:hover {
+    transform: translateX(6px);
+  }
+
+  .timeline-item:hover::before {
+    transform: scale(1.3);
+  }
+
+
+  // Liens
+
+  .project-link:hover,
+  .site-footer a:hover {
+    transform: translateX(5px);
+  }
+
+}
+
+
+// ==========================================
+// 16. ACCESSIBILITY
 // ==========================================
 
 a:focus-visible,
@@ -493,30 +781,35 @@ button:focus-visible {
 
 
 // ==========================================
-// 14. HOVER EFFECTS
+// 17. RESPONSIVE DESIGN
 // ==========================================
 
-@media (hover: hover) {
 
-  .project-card:hover,
-  .skill-card:hover {
-    transform: translateY(-4px);
+// TABLETTES
 
-    box-shadow: 0 12px 28px #17234a15;
+@media (min-width: 768px) {
+
+  .portrait-frame {
+    width: 260px;
   }
 
 }
 
 
-// ==========================================
-// 15. RESPONSIVE DESIGN
-// ==========================================
+// ORDINATEURS
 
-@media (max-width: 991.98px) {
+@media (min-width: 992px) {
 
   .portrait-frame {
-    width: 220px;
+    width: 300px;
   }
+
+}
+
+
+// TABLETTES ET TÉLÉPHONES
+
+@media (max-width: 991.98px) {
 
   .hero-section {
     text-align: center;
@@ -530,8 +823,15 @@ button:focus-visible {
     justify-content: center;
   }
 
+  .navbar-nav {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
 }
 
+
+// PETITS TÉLÉPHONES
 
 @media (max-width: 575.98px) {
 
@@ -544,18 +844,42 @@ button:focus-visible {
   }
 
   .portrait-frame {
-    width: 185px;
+    width: 180px;
   }
 
   .fact:nth-child(-n+2) {
     border-bottom: 1px solid #e0d5f2;
   }
 
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .availability {
+    font-size: 0.75rem;
+  }
+
+  .card-body {
+    padding: 1.25rem !important;
+  }
+
+  .contact-section .btn {
+    width: 100%;
+  }
+
+  .timeline {
+    padding-left: 1rem;
+  }
+
+  .timeline-item::before {
+    left: calc(-1rem - 7px);
+  }
+
 }
 
 
 // ==========================================
-// 16. REDUCED MOTION
+// 18. REDUCED MOTION
 // ==========================================
 
 @media (prefers-reduced-motion: reduce) {
@@ -564,14 +888,22 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 
-  .project-card,
-  .skill-card {
+  .card,
+  .btn,
+  .nav-link,
+  .navbar-brand,
+  .portrait-frame,
+  .hero-chip,
+  .fact,
+  .fact strong,
+  .section-icon,
+  .timeline-item,
+  .timeline-item::before,
+  .project-cover i,
+  .project-link,
+  .site-footer a {
     transition: none;
-  }
-
-  .project-card:hover,
-  .skill-card:hover {
-    transform: none;
+    animation: none;
   }
 
 }

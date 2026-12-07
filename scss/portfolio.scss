@@ -1,0 +1,577 @@
+// ==========================================
+// 1. BOOTSTRAP VARIABLES
+// ==========================================
+
+$primary: #6330a6;
+$secondary: #526078;
+$dark: #17234a;
+
+$body-bg: #ffffff;
+$body-color: #202533;
+
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+$border-radius: 0.65rem;
+$border-radius-lg: 1rem;
+
+$btn-font-weight: 600;
+
+$card-border-color: #e2e5ed;
+$card-border-radius: 1rem;
+
+@import "bootstrap/scss/bootstrap";
+
+
+// ==========================================
+// 2. GLOBAL STYLES
+// ==========================================
+
+:root {
+  --ink: #17234a;
+  --violet: #6330a6;
+  --lavender: #f1eafe;
+  --tint: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  line-height: 1.65;
+}
+
+.section-space {
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+
+.section-tint {
+  background: var(--tint);
+}
+
+h2 {
+  font-weight: 750;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  margin-bottom: 1.2rem;
+}
+
+h3,
+h4 {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.eyebrow {
+  color: var(--violet);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.section-intro {
+  color: #526078;
+  margin-bottom: 2rem;
+}
+
+
+// ==========================================
+// 3. NAVIGATION
+// ==========================================
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e5ed;
+}
+
+.navbar {
+  min-height: 70px;
+}
+
+.navbar-brand {
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.brand-mark {
+  color: var(--violet);
+  font-size: 1.5rem;
+  margin-right: 0.25rem;
+}
+
+.nav-link {
+  white-space: nowrap;
+  color: #384259;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--violet);
+}
+
+
+// ==========================================
+// 4. HERO SECTION
+// ==========================================
+
+.hero-section {
+  background: linear-gradient(
+    125deg,
+    #17234a 0%,
+    #28214e 55%,
+    #472475 100%
+  );
+
+  color: #ffffff;
+}
+
+.hero-section h1 {
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.hero-kicker {
+  color: #e1d3fa;
+  font-weight: 600;
+}
+
+.hero-subtitle {
+  color: #e3d1ff;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  font-weight: 600;
+}
+
+.hero-copy {
+  color: #f1edf9;
+  max-width: 62ch;
+  font-size: 1.06rem;
+}
+
+.accent-dot {
+  color: #c9a7ff;
+}
+
+
+// AVAILABILITY
+
+.availability {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+
+  padding: 0.5rem 0.85rem;
+
+  border: 1px solid #8296b7;
+  border-radius: 2rem;
+
+  color: #e1f7e9;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.availability span {
+  background: #70e1a3;
+
+  width: 0.55rem;
+  height: 0.55rem;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+// TECHNOLOGY CHIPS
+
+.hero-chip {
+  padding: 0.25rem 0.8rem;
+
+  border-radius: 0.4rem;
+  border: 1px solid #a68dc9;
+
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.hero-meta {
+  color: #e1d3fa;
+  font-size: 0.9rem;
+}
+
+
+// BUTTONS
+
+.hero-section .btn-primary,
+.contact-section .btn-primary {
+  background: #8050c7;
+  border-color: #8050c7;
+}
+
+.hero-section .btn-primary:hover,
+.contact-section .btn-primary:hover {
+  background: #6330a6;
+  border-color: #6330a6;
+}
+
+
+// ==========================================
+// 5. PROFILE PICTURE
+// ==========================================
+
+.portrait-frame {
+  width: min(100%, 340px);
+
+  aspect-ratio: 1;
+
+  padding: 12px;
+
+  border: 1px solid #bca3df;
+  border-radius: 50%;
+
+  background: #ffffff14;
+}
+
+.profile-photo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  background: #f1eafe;
+}
+
+
+// ==========================================
+// 6. KEY FACTS
+// ==========================================
+
+.facts-section {
+  background: var(--lavender);
+  border-bottom: 1px solid #e0d5f2;
+}
+
+.fact {
+  padding: 1.35rem 0.65rem;
+}
+
+.fact strong {
+  display: block;
+
+  color: var(--violet);
+
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.fact span {
+  display: block;
+
+  font-size: 0.86rem;
+  color: var(--ink);
+
+  margin-top: 0.35rem;
+}
+
+
+// ==========================================
+// 7. ABOUT ME
+// ==========================================
+
+.card {
+  box-shadow: 0 5px 16px #17234a08;
+}
+
+.info-card {
+  border-top: 4px solid var(--violet);
+}
+
+.profile-details dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--violet);
+}
+
+.profile-details dd {
+  margin-bottom: 1rem;
+}
+
+.profile-details dd:last-child {
+  margin-bottom: 0;
+}
+
+
+// ==========================================
+// 8. TECHNICAL SKILLS
+// ==========================================
+
+.section-icon {
+  display: inline-grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 0.8rem;
+
+  background: var(--lavender);
+  color: var(--violet);
+
+  font-size: 1.4rem;
+}
+
+.skill-list {
+  padding-left: 1.1rem;
+}
+
+.skill-list li::marker {
+  color: var(--violet);
+}
+
+.skill-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+// ==========================================
+// 9. PROJECTS
+// ==========================================
+
+.project-card {
+  overflow: hidden;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-cover {
+  min-height: 112px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1.5rem;
+
+  background: linear-gradient(
+    120deg,
+    #17234a,
+    #6330a6
+  );
+
+  color: #ffffff;
+}
+
+.project-cover i {
+  font-size: 2.8rem;
+}
+
+.project-cover span {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #ddc9ff;
+}
+
+.project-category {
+  color: var(--violet);
+
+  font-weight: 650;
+  font-size: 0.8rem;
+
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+
+  margin-bottom: 0.5rem;
+}
+
+.tech-line {
+  color: #526078;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-link {
+  font-weight: 650;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+
+// ==========================================
+// 10. EDUCATION & EXPERIENCE TIMELINE
+// ==========================================
+
+.timeline {
+  border-left: 2px solid #d8c8ed;
+
+  margin: 1.5rem 0 0 0.45rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.65rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+
+  position: absolute;
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: var(--violet);
+
+  left: calc(-1.5rem - 7px);
+  top: 0.45rem;
+}
+
+.date-label {
+  color: var(--violet);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  margin-bottom: 0.35rem;
+}
+
+
+// ==========================================
+// 11. CONTACT
+// ==========================================
+
+.contact-section {
+  background: var(--ink);
+  color: #f1edf9;
+}
+
+.contact-section h2 {
+  color: #ffffff;
+}
+
+.contact-section .eyebrow {
+  color: #d3baff;
+}
+
+
+// ==========================================
+// 12. FOOTER
+// ==========================================
+
+.site-footer {
+  background: #f8fafc;
+  color: #526078;
+  font-size: 0.9rem;
+}
+
+
+// ==========================================
+// 13. ACCESSIBILITY
+// ==========================================
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #9a6ce5;
+  outline-offset: 4px;
+}
+
+
+// ==========================================
+// 14. HOVER EFFECTS
+// ==========================================
+
+@media (hover: hover) {
+
+  .project-card:hover,
+  .skill-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 28px #17234a15;
+  }
+
+}
+
+
+// ==========================================
+// 15. RESPONSIVE DESIGN
+// ==========================================
+
+@media (max-width: 991.98px) {
+
+  .portrait-frame {
+    width: 220px;
+  }
+
+  .hero-section {
+    text-align: center;
+  }
+
+  .hero-copy {
+    margin-inline: auto;
+  }
+
+  .hero-section .d-flex {
+    justify-content: center;
+  }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+  .hero-section h1 {
+    font-size: 2.15rem;
+  }
+
+  .hero-section .btn {
+    width: 100%;
+  }
+
+  .portrait-frame {
+    width: 185px;
+  }
+
+  .fact:nth-child(-n+2) {
+    border-bottom: 1px solid #e0d5f2;
+  }
+
+}
+
+
+// ==========================================
+// 16. REDUCED MOTION
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .project-card,
+  .skill-card {
+    transition: none;
+  }
+
+  .project-card:hover,
+  .skill-card:hover {
+    transform: none;
+  }
+
+}

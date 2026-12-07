@@ -707,3 +707,320 @@ button:focus-visible {
     animation: none !important;
   }
 }
+// ==========================================
+// 19. PRINT & PDF VERSION
+// ==========================================
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+
+  // GENERAL
+
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+
+  body {
+    background: #ffffff;
+    font-size: 10pt;
+    line-height: 1.45;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  // HIDE NAVIGATION AND BUTTONS
+
+  header,
+  .navbar,
+  .btn,
+  .availability,
+  .site-footer a {
+    display: none !important;
+  }
+
+  // PAGE LAYOUT
+
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+  }
+
+  .section-space {
+    padding: 18px 0 !important;
+  }
+
+  .section-tint {
+    background: #ffffff;
+  }
+
+  .row {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+  }
+
+  // TITLES
+
+  h1 {
+    font-size: 23pt !important;
+  }
+
+  h2 {
+    font-size: 17pt !important;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 12pt !important;
+  }
+
+  h4 {
+    font-size: 11pt !important;
+  }
+
+  h1, h2, h3, h4, .eyebrow {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .eyebrow {
+    font-size: 8pt;
+  }
+
+  .section-intro {
+    margin-bottom: 12px;
+  }
+
+  .mb-5 {
+    margin-bottom: 16px !important;
+  }
+
+  // HERO SECTION
+
+  .hero-section {
+    background: linear-gradient(
+      125deg,
+      #17234a,
+      #28214e,
+      #472475
+    ) !important;
+
+    padding: 22px !important;
+    border-radius: 10px;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+
+    .row {
+      display: flex;
+      align-items: center !important;
+    }
+
+    .col-lg-7 {
+      flex: 0 0 74%;
+      width: 74%;
+      text-align: left !important;
+      order: 1 !important;
+    }
+
+    .col-lg-5 {
+      flex: 0 0 26%;
+      width: 26%;
+      order: 2 !important;
+    }
+  }
+
+  .hero-kicker {
+    font-size: 10pt;
+  }
+
+  .hero-subtitle {
+    font-size: 11pt;
+  }
+
+  .hero-copy {
+    font-size: 9pt;
+  }
+
+  .hero-meta,
+  .hero-chip {
+    font-size: 8pt;
+  }
+
+  // PROFILE PHOTO
+
+  .profile-photo {
+    width: 105px !important;
+    height: 105px !important;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  // CARDS
+
+  .card,
+  .mini-fact,
+  .project-card,
+  .timeline-item {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+
+    background-color: #ffffff;
+    border: 1px solid #dcd4e8;
+  }
+
+  .card.h-100 {
+    height: auto !important;
+  }
+
+  .card-body {
+    padding: 12px !important;
+  }
+
+  // ABOUT ME
+
+  #apropos .row > .col-lg-7 {
+    flex: 0 0 55%;
+    width: 55%;
+  }
+
+  #apropos .row > .col-lg-5 {
+    flex: 0 0 45%;
+    width: 45%;
+  }
+
+  .mini-fact {
+    background-color: #f1eafe !important;
+    padding: 8px;
+
+    h4 {
+      font-size: 9pt !important;
+    }
+
+    p {
+      font-size: 8pt;
+    }
+
+    i {
+      font-size: 13pt;
+      margin-bottom: 4px;
+    }
+  }
+
+  .profile-details {
+    font-size: 9pt;
+  }
+
+  // SKILLS AND PROJECTS
+
+  #competences .row > div,
+  #projets .row > div {
+    flex: 0 0 50%;
+    width: 50%;
+
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .section-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 12pt;
+  }
+
+  .skill-list {
+    font-size: 9pt;
+  }
+
+  .project-cover {
+    min-height: 55px;
+    padding: 10px;
+
+    i {
+      font-size: 22pt;
+    }
+
+    span {
+      font-size: 12pt;
+    }
+  }
+
+  .project-category,
+  .tech-line,
+  .project-link {
+    font-size: 8pt;
+  }
+
+  // EDUCATION AND EXPERIENCE
+
+  #formation .row > div,
+  #experiences .row > div {
+    flex: 0 0 50%;
+    width: 50%;
+
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .timeline-item {
+    border: none;
+  }
+
+  // LANGUAGES
+
+  #langues-interets .row > .col-md-4 {
+    flex: 0 0 33.333%;
+    width: 33.333%;
+  }
+
+  // CONTACT
+
+  .contact-section {
+    background: #17234a !important;
+    padding: 18px !important;
+    border-radius: 10px;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  // LINKS
+
+  a {
+    text-decoration: none !important;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+
+  // FOOTER
+
+  .site-footer {
+    background: #f1eafe !important;
+    font-size: 8pt;
+    padding: 10px !important;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+}

@@ -9,7 +9,8 @@ $dark: #17234a;
 $body-bg: #ffffff;
 $body-color: #202533;
 
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-sans-serif:
+  system-ui, -apple-system, "Segoe UI", sans-serif;
 
 $border-radius: 0.65rem;
 $border-radius-lg: 1rem;
@@ -44,7 +45,7 @@ body {
 }
 
 .section-space {
-  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  padding: clamp(3rem, 6vw, 5rem) 0;
 }
 
 .section-tint {
@@ -58,6 +59,24 @@ h2 {
   margin-bottom: 1.2rem;
 }
 
+h2::after {
+  content: "";
+  display: block;
+
+  width: 60px;
+  height: 4px;
+
+  background: var(--violet);
+  border-radius: 20px;
+
+  margin-top: 12px;
+}
+
+.text-center h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 h3,
 h4 {
   color: var(--ink);
@@ -66,10 +85,13 @@ h4 {
 
 .eyebrow {
   color: var(--violet);
+
   font-size: 0.8rem;
   font-weight: 750;
+
   letter-spacing: 0.12em;
   text-transform: uppercase;
+
   margin-bottom: 0.65rem;
 }
 
@@ -84,8 +106,10 @@ h4 {
 // ==========================================
 
 .site-header {
-  background: #ffffff;
+  background-color: #ffffff;
+
   border-bottom: 1px solid #e2e5ed;
+
   box-shadow: 0 3px 12px rgba(23, 35, 74, 0.05);
 }
 
@@ -94,25 +118,22 @@ h4 {
 }
 
 .navbar-brand {
-  color: var(--ink);
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  white-space: nowrap;
 
   transition:
     color 0.3s ease,
     transform 0.3s ease;
 }
 
-.brand-mark {
-  color: var(--violet);
-  font-size: 1.5rem;
-  margin-right: 0.25rem;
-}
-
 .nav-link {
   display: inline-block;
+
   white-space: nowrap;
+
   color: #384259;
   font-weight: 500;
+  font-size: 0.95rem;
 
   transition:
     color 0.3s ease,
@@ -121,7 +142,7 @@ h4 {
 
 .nav-link:hover,
 .navbar-brand:hover {
-  color: var(--violet);
+  color: #8a4de8;
 }
 
 
@@ -141,25 +162,34 @@ h4 {
 }
 
 .hero-section h1 {
+  color: #ffffff;
+
   line-height: 1.12;
+
   letter-spacing: -0.035em;
+
   overflow-wrap: anywhere;
 }
 
 .hero-kicker {
   color: #e1d3fa;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
 .hero-subtitle {
   color: #e3d1ff;
+
   font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+
   font-weight: 600;
 }
 
 .hero-copy {
   color: #f1edf9;
+
   max-width: 62ch;
+
   font-size: 1.06rem;
 }
 
@@ -168,11 +198,15 @@ h4 {
 }
 
 
-// AVAILABILITY
+// ==========================================
+// 5. AVAILABILITY
+// ==========================================
 
 .availability {
   display: inline-flex;
+
   gap: 0.55rem;
+
   align-items: center;
 
   padding: 0.5rem 0.85rem;
@@ -181,30 +215,35 @@ h4 {
   border-radius: 2rem;
 
   color: #e1f7e9;
+
   font-size: 0.88rem;
   font-weight: 600;
 }
 
 .availability span {
-  background: #70e1a3;
-
   width: 0.55rem;
   height: 0.55rem;
 
   border-radius: 50%;
+
+  background-color: #70e1a3;
+
   flex-shrink: 0;
 }
 
 
-// TECHNOLOGY CHIPS
+// ==========================================
+// 6. TECHNOLOGY CHIPS
+// ==========================================
 
 .hero-chip {
   padding: 0.25rem 0.8rem;
 
-  border-radius: 0.4rem;
   border: 1px solid #a68dc9;
+  border-radius: 0.4rem;
 
   color: #ffffff;
+
   font-size: 0.85rem;
 
   transition:
@@ -221,7 +260,38 @@ h4 {
 
 
 // ==========================================
-// 5. BUTTONS
+// 7. PROFILE PHOTO
+// ==========================================
+
+.profile-photo {
+  position: static;
+
+  display: inline-block;
+
+  width: 180px;
+  height: 180px;
+
+  max-width: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  box-sizing: border-box;
+
+  border: 4px solid #d8c4ff;
+  border-radius: 50%;
+
+  background-color: #f1eafe;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+// ==========================================
+// 8. BUTTONS
 // ==========================================
 
 .btn {
@@ -235,14 +305,16 @@ h4 {
 
 .hero-section .btn-primary,
 .contact-section .btn-primary {
-  background: #8050c7;
+  background-color: #8050c7;
   border-color: #8050c7;
+  color: #ffffff;
 }
 
 .hero-section .btn-primary:hover,
 .contact-section .btn-primary:hover {
-  background: #6330a6;
+  background-color: #6330a6;
   border-color: #6330a6;
+  color: #ffffff;
 }
 
 .hero-section .btn-outline-light:hover,
@@ -260,59 +332,12 @@ h4 {
 
 
 // ==========================================
-// 6. PROFILE PICTURE - CORRECTED
-// ==========================================
-
-.portrait-frame {
-  position: relative;
-
-  width: 200px;
-  max-width: 100%;
-  aspect-ratio: 1 / 1;
-
-  box-sizing: border-box;
-
-  margin: 0 auto;
-
-  border: 2px solid #bca3df;
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  overflow: hidden;
-
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
-}
-
-.profile-photo {
-  position: absolute;
-
-  top: 6px;
-  left: 6px;
-
-  display: block;
-
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
-
-  object-fit: cover;
-  object-position: center;
-
-  border-radius: 50%;
-
-  background: #f1eafe;
-}
-
-
-// ==========================================
-// 7. KEY FACTS
+// 9. KEY FACTS
 // ==========================================
 
 .facts-section {
-  background: var(--lavender);
+  background-color: var(--lavender);
+
   border-bottom: 1px solid #e0d5f2;
 }
 
@@ -328,6 +353,7 @@ h4 {
   color: var(--violet);
 
   font-size: clamp(1.55rem, 3vw, 2.3rem);
+
   line-height: 1.2;
 
   transition:
@@ -346,11 +372,14 @@ h4 {
 
 
 // ==========================================
-// 8. GENERAL CARDS
+// 10. GENERAL CARDS
 // ==========================================
 
 .card {
   background-color: #ffffff;
+
+  border: 1px solid #e2e5ed;
+  border-radius: 1rem;
 
   box-shadow: 0 5px 16px rgba(23, 35, 74, 0.04);
 
@@ -372,14 +401,17 @@ h4 {
 
 
 // ==========================================
-// 9. ABOUT ME
+// 11. ABOUT ME
 // ==========================================
 
 .profile-details dt {
+  color: var(--violet);
+
   font-size: 0.8rem;
+  font-weight: 700;
+
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--violet);
 }
 
 .profile-details dd {
@@ -392,11 +424,12 @@ h4 {
 
 
 // ==========================================
-// 10. TECHNICAL SKILLS
+// 12. TECHNICAL SKILLS
 // ==========================================
 
 .section-icon {
   display: inline-grid;
+
   place-items: center;
 
   width: 46px;
@@ -404,7 +437,8 @@ h4 {
 
   border-radius: 0.8rem;
 
-  background: var(--lavender);
+  background-color: var(--lavender);
+
   color: var(--violet);
 
   font-size: 1.4rem;
@@ -419,17 +453,19 @@ h4 {
   padding-left: 1.1rem;
 }
 
+.skill-list li {
+  margin-bottom: 0.3rem;
+
+  transition: color 0.3s ease;
+}
+
 .skill-list li::marker {
   color: var(--violet);
 }
 
-.skill-list li {
-  transition: color 0.3s ease;
-}
-
 
 // ==========================================
-// 11. PROJECTS
+// 13. PROJECTS
 // ==========================================
 
 .project-card {
@@ -440,6 +476,7 @@ h4 {
   min-height: 112px;
 
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
@@ -465,6 +502,7 @@ h4 {
 .project-cover span {
   font-weight: 700;
   font-size: 1.5rem;
+
   color: #ddc9ff;
 }
 
@@ -482,6 +520,7 @@ h4 {
 
 .tech-line {
   color: #526078;
+
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -489,8 +528,12 @@ h4 {
 .project-link {
   display: inline-block;
 
+  color: var(--violet);
+
   font-weight: 650;
+
   text-decoration: none;
+
   align-self: flex-start;
 
   transition:
@@ -499,26 +542,28 @@ h4 {
 }
 
 .project-link:hover {
-  text-decoration: underline;
   color: #8a4de8;
+  text-decoration: underline;
 }
 
 
 // ==========================================
-// 12. EDUCATION & EXPERIENCE TIMELINE
+// 14. EDUCATION & EXPERIENCE
 // ==========================================
 
 .timeline {
   border-left: 2px solid #d8c8ed;
 
-  margin: 1.5rem 0 0 0.45rem;
+  margin: 1rem 0 0 0.45rem;
+
   padding-left: 1.5rem;
 }
 
 .timeline-item {
   position: relative;
 
-  padding: 0.65rem 1rem 1.65rem;
+  padding: 0.65rem 1rem 1.25rem;
+
   margin-bottom: 0.5rem;
 
   border-radius: 0.7rem;
@@ -544,7 +589,7 @@ h4 {
 
   border-radius: 50%;
 
-  background: var(--violet);
+  background-color: var(--violet);
 
   left: calc(-1.5rem - 7px);
   top: 1.1rem;
@@ -560,21 +605,62 @@ h4 {
 }
 
 .date-label {
+  display: inline-block;
+
+  background-color: var(--lavender);
+
   color: var(--violet);
 
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
 
-  margin-bottom: 0.35rem;
+  padding: 0.35rem 0.8rem;
+
+  border-radius: 20px;
+
+  margin-bottom: 0.8rem;
 }
 
 
 // ==========================================
-// 13. CONTACT
+// 15. LANGUAGES & INTERESTS
+// ==========================================
+
+.language-level {
+  color: var(--violet);
+
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.interest-item {
+  color: var(--ink);
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.interest-item i {
+  color: var(--violet);
+
+  display: inline-block;
+
+  transition: transform 0.3s ease;
+}
+
+
+// ==========================================
+// 16. CONTACT
 // ==========================================
 
 .contact-section {
-  background: var(--ink);
+  background: linear-gradient(
+    125deg,
+    #17234a,
+    #35215e
+  );
+
   color: #f1edf9;
 }
 
@@ -582,18 +668,43 @@ h4 {
   color: #ffffff;
 }
 
+.contact-section h2::after {
+  background-color: #d8c4ff;
+}
+
 .contact-section .eyebrow {
   color: #d3baff;
 }
 
+.contact-link {
+  display: inline-block;
+
+  color: #d8c4ff;
+
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 
 // ==========================================
-// 14. FOOTER
+// 17. FOOTER
 // ==========================================
 
 .site-footer {
-  background: #f8fafc;
-  color: #526078;
+  background-color: var(--lavender);
+
+  color: var(--violet);
+
   font-size: 0.9rem;
 }
 
@@ -601,8 +712,10 @@ h4 {
   display: inline-block;
 
   color: var(--violet);
-  text-decoration: none;
+
   font-weight: 600;
+
+  text-decoration: none;
 
   transition:
     color 0.3s ease,
@@ -616,7 +729,7 @@ h4 {
 
 
 // ==========================================
-// 15. HOVER EFFECTS
+// 18. HOVER COLORS & SHADOWS
 // ==========================================
 
 @media (hover: hover) {
@@ -625,6 +738,7 @@ h4 {
 
   .card:hover {
     background-color: var(--hover-color);
+
     border-color: #bca3df;
 
     box-shadow: 0 12px 30px rgba(99, 48, 166, 0.18);
@@ -636,7 +750,7 @@ h4 {
   }
 
 
-  // Icônes des compétences
+  // Icônes
 
   .card:hover .section-icon {
     background-color: #6330a6;
@@ -644,7 +758,16 @@ h4 {
   }
 
 
-  // Technologies dans le hero
+  // Photo
+
+  .hero-section .profile-photo:hover {
+    border-color: #ffffff;
+
+    box-shadow: 0 0 30px rgba(186, 148, 255, 0.45) !important;
+  }
+
+
+  // Technologies
 
   .hero-chip:hover {
     background-color: #d8c4ff;
@@ -664,15 +787,21 @@ h4 {
   }
 
 
-  // Formation et expériences
+  // Projets
+
+  .project-card:hover .project-cover {
+    box-shadow: inset 0 0 40px rgba(216, 196, 255, 0.2);
+  }
+
+
+  // Expériences
 
   .timeline-item:hover {
-    background-color: var(--hover-color);
+    background-color: #e9dcfc;
 
     box-shadow: 0 5px 15px rgba(99, 48, 166, 0.08);
   }
 
-  .timeline-item:hover h3,
   .timeline-item:hover h4 {
     color: var(--violet);
   }
@@ -682,26 +811,24 @@ h4 {
   }
 
 
-  // Couvertures des projets
+  // Intérêts
 
-  .project-card:hover .project-cover {
-    box-shadow: inset 0 0 40px rgba(216, 196, 255, 0.16);
+  .interest-item:hover {
+    color: var(--violet);
   }
 
 
-  // Photo
+  // Boutons
 
-  .portrait-frame:hover {
-    border-color: #d8c4ff;
-
-    box-shadow: 0 0 35px rgba(186, 148, 255, 0.35);
+  .btn:hover {
+    box-shadow: 0 6px 18px rgba(99, 48, 166, 0.25);
   }
 
 }
 
 
 // ==========================================
-// 16. MOVEMENT ANIMATIONS
+// 19. MOVEMENT ANIMATIONS
 // ==========================================
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -712,6 +839,9 @@ h4 {
     transform: translateY(-7px);
   }
 
+
+  // Icônes
+
   .card:hover .section-icon {
     transform: scale(1.12);
   }
@@ -719,8 +849,8 @@ h4 {
 
   // Photo
 
-  .portrait-frame:hover {
-    transform: scale(1.04);
+  .profile-photo:hover {
+    transform: scale(1.05);
   }
 
 
@@ -728,15 +858,13 @@ h4 {
 
   .btn:hover {
     transform: translateY(-4px);
-
-    box-shadow: 0 6px 18px rgba(99, 48, 166, 0.25);
   }
 
 
   // Navigation
 
   .navbar-brand:hover {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
 
   .nav-link:hover {
@@ -765,7 +893,7 @@ h4 {
   }
 
 
-  // Formation et expériences
+  // Expériences
 
   .timeline-item:hover {
     transform: translateX(6px);
@@ -776,29 +904,45 @@ h4 {
   }
 
 
+  // Intérêts
+
+  .interest-item:hover {
+    transform: translateY(-5px);
+  }
+
+  .interest-item:hover i {
+    transform: scale(1.15);
+  }
+
+
   // Liens
 
-  .project-link:hover,
-  .site-footer a:hover {
+  .project-link:hover {
     transform: translateX(5px);
+  }
+
+  .contact-link:hover,
+  .site-footer a:hover {
+    transform: translateY(-3px);
   }
 
 }
 
 
 // ==========================================
-// 17. ACCESSIBILITY
+// 20. ACCESSIBILITY
 // ==========================================
 
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid #9a6ce5;
+
   outline-offset: 4px;
 }
 
 
 // ==========================================
-// 18. RESPONSIVE DESIGN
+// 21. RESPONSIVE DESIGN
 // ==========================================
 
 
@@ -806,8 +950,9 @@ button:focus-visible {
 
 @media (min-width: 768px) {
 
-  .portrait-frame {
-    width: 220px;
+  .profile-photo {
+    width: 200px;
+    height: 200px;
   }
 
 }
@@ -817,14 +962,30 @@ button:focus-visible {
 
 @media (min-width: 992px) {
 
-  .portrait-frame {
-    width: 240px;
+  .profile-photo {
+    width: 220px;
+    height: 220px;
   }
 
 }
 
 
-// TABLETTES ET TÉLÉPHONES
+// NAVIGATION SUR LES ECRANS MOYENS
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+
+  .navbar-brand {
+    font-size: 1.15rem;
+  }
+
+  .nav-link {
+    font-size: 0.82rem;
+  }
+
+}
+
+
+// TABLETTES ET TELEPHONES
 
 @media (max-width: 991.98px) {
 
@@ -836,10 +997,6 @@ button:focus-visible {
     margin-inline: auto;
   }
 
-  .hero-section .d-flex {
-    justify-content: center;
-  }
-
   .navbar-nav {
     padding-top: 1rem;
     padding-bottom: 1rem;
@@ -848,20 +1005,22 @@ button:focus-visible {
 }
 
 
-// PETITS TÉLÉPHONES
+// PETITS TELEPHONES
 
 @media (max-width: 575.98px) {
+
+  .profile-photo {
+    width: 160px;
+    height: 160px;
+  }
 
   .hero-section h1 {
     font-size: 2.15rem;
   }
 
-  .hero-section .btn {
+  .hero-section .btn,
+  .contact-section .btn {
     width: 100%;
-  }
-
-  .portrait-frame {
-    width: 160px;
   }
 
   .fact:nth-child(-n+2) {
@@ -880,10 +1039,6 @@ button:focus-visible {
     padding: 1.25rem !important;
   }
 
-  .contact-section .btn {
-    width: 100%;
-  }
-
   .timeline {
     padding-left: 1rem;
   }
@@ -896,7 +1051,7 @@ button:focus-visible {
 
 
 // ==========================================
-// 19. REDUCED MOTION
+// 22. REDUCED MOTION
 // ==========================================
 
 @media (prefers-reduced-motion: reduce) {
@@ -911,7 +1066,7 @@ button:focus-visible {
   .btn,
   .nav-link,
   .navbar-brand,
-  .portrait-frame,
+  .profile-photo,
   .hero-chip,
   .fact,
   .fact strong,
@@ -924,6 +1079,9 @@ button:focus-visible {
   .project-cover,
   .project-cover i,
   .project-link,
+  .interest-item,
+  .interest-item i,
+  .contact-link,
   .site-footer a {
     transition: none;
     animation: none;
